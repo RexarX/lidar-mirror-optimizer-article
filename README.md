@@ -77,7 +77,8 @@ xelatex article.tex && xelatex article.tex
 
 | Файл | Назначение |
 |------|------------|
-| `article.tex` | Статья про оптимизацию позы зеркала LiDAR |
+| `article.tex` | Статья о совместном подборе параметров лидаров и зеркал |
+| `figures/` | Сравнение покрытия до и после поиска на двух сценах Bistro |
 | `misisarticle.cls` | Класс оформления |
 | `example/` | Эталонная статья для проверки класса, в zip для Overleaf не входит |
 | `Makefile` | `make article`, `make example`, `make dist` |
