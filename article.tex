@@ -14,7 +14,7 @@
 \misisauthor{М.~Р.~Вишневский}{кафедра инженерной кибернетики НИТУ «МИСиС»}{Москва, Россия}{m1803104@edu.misis.ru}
 
 \abstract{%
-  При лазерном сканировании часть целевой поверхности может находиться вне поля зрения или за препятствием. Плоские зеркала перенаправляют лучи и меняют состав наблюдаемых участков. В статье описан метод подбора положения, ориентации и других выбранных параметров нескольких лидаров и плоских зеркал конечных размеров в статической трёхмерной сцене. Для каждой конфигурации моделируются прямые и отражённые пути с учётом препятствий, дальности и предельного числа отражений. Наблюдаемая площадь оценивается по поверхностным вокселям с весами, рассчитанными по треугольной сетке. По двум сканам с одной позиции определяют площадь участков, которые после установки зеркала стали видны или исчезли из скана. В Argus трассировка выполняется с помощью Intel Embree. Четыре метода поиска сравнили на двух сценах Bistro с профилями четырёх серийных лидаров. Для 19 из 32 сочетаний сцены Bistro, профиля и метода медианная разность покрытия при снятии зеркала без перемещения лидара равнялась нулю. Дополнительно построены три сцены с препятствиями. В сцене с перегородкой подбор зеркала для закреплённого OS2-32 дал медианную прибавку 3{,}19 процентного пункта при адаптивном гибридном поиске.
+  При лазерном сканировании часть целевой поверхности может находиться вне поля зрения или за препятствием. Плоские зеркала перенаправляют лучи и меняют состав наблюдаемых участков. В статье описан метод подбора положения, ориентации и других выбранных параметров нескольких лидаров и плоских зеркал конечных размеров в статической трёхмерной сцене. Для каждой конфигурации моделируются прямые и отражённые пути с учётом препятствий, дальности и предельного числа отражений. Наблюдаемая площадь оценивается по поверхностным вокселям с весами, рассчитанными по треугольной сетке. По двум сканам с одной позиции определяют площадь участков, которые после установки зеркала стали видны или исчезли из скана. В Argus трассировка выполняется с помощью Intel Embree. Четыре метода поиска сравнили на двух сценах Bistro с профилями четырёх серийных лидаров. При неизменной позе лидара зеркало увеличило покрытие по медиане восьми парных разностей лишь в 7 из 32 сочетаний сцены, профиля и метода. В 19 сочетаниях медиана равнялась нулю. Дополнительно построены три сцены с препятствиями. В сцене с перегородкой подбор зеркала для закреплённого OS2-32 дал медианную прибавку 3{,}19 процентного пункта при адаптивном гибридном поиске.
 }
 
 \keywords{%
@@ -156,9 +156,9 @@ Intel Embree строит структуры ускорения и выполн�
 
 При одновременном подборе зеркал и лидаров множества попаданий зависят от конфигурации целиком. Изменение зеркала перенаправляет лучи и может закрыть часть прямого обзора. Сочетание двух отражателей иногда создаёт путь, отсутствующий у каждого из них по отдельности. При таком взаимодействии жадный выбор по заранее рассчитанному каталогу пригоден в качестве приближения.
 
-Дифференциальная эволюция строит пробные векторы по разностям между членами популяции. Несколько конфигураций оцениваются за одно поколение, что даёт возможность обследовать удалённые области пространства параметров. Дифференциальная эволюция работает с непрерывными параметрами в заданных диапазонах~\cite{storn1997,argus}. Для основной трёхмерной постановки выбран этот метод. Выигрыш по качеству при данном бюджете определяется экспериментом на сценах с фиксированным правилом измерения покрытия.
+Дифференциальная эволюция строит пробные векторы по разностям между членами популяции. Несколько конфигураций оцениваются за одно поколение, что даёт возможность обследовать удалённые области пространства параметров. Дифференциальная эволюция работает с непрерывными параметрами в заданных диапазонах~\cite{storn1997,argus} и служит основой двух вариантов гибридного поиска. Для сравнения компоновок с зеркалом и без него в исходной серии выбрали адаптивный гибридный поиск. При лимите в 128 проверок он дал наибольшее среднее восьми медиан покрытия по сочетаниям сцены и профиля (29{,}17~\%).
 
-Для размещения придорожных лидаров в работе~\cite{kim2023roadside} генетический поиск дополнили локальным уточнением. Качество размещения оценивали по заполнению вокселей. В исследовании~\cite{jiang2023roadside} места установки выбирали из списка по приросту показателя обнаружения объектов. В работе~\cite{he2024entropy} при размещении автомобильных лидаров применили энтропийный критерий. Чтобы выяснить, даёт ли локальное уточнение выигрыш в наблюдаемой площади, мы сравнили методы при одинаковом числе проверок.
+Для размещения придорожных лидаров в работе~\cite{kim2023roadside} генетический поиск дополнили локальным уточнением. Качество размещения оценивали по заполнению вокселей. В исследовании~\cite{jiang2023roadside} места установки выбирали из списка по приросту показателя обнаружения объектов. В работе~\cite{he2024entropy} при размещении автомобильных лидаров применили энтропийный критерий. Чтобы выяснить, даёт ли локальное уточнение выигрыш в наблюдаемой площади, методы сравнили при одинаковом числе проверок.
 
 \subsection{Сопоставление подходов и выводы обзора}
 
@@ -240,13 +240,13 @@ Intel Embree строит структуры ускорения и выполн�
 		\node[font=\scriptsize, anchor=west] at (32.2,11) {зеркало};
 		\node[font=\scriptsize, fill=white, inner sep=1pt] at (17,22.8) {проём};
 	\end{tikzpicture}
-	\caption{Схема прямого и отражённого сканирования в сечении. Отражённый луч (зелёный) возвращается через проём к участку стены вне поля зрения лидара. Стрелка показывает нормаль зеркала.}
+	\caption{Схема прямого и отражённого сканирования в сечении. Отражённый луч (зелёный) возвращается через проём к участку стены вне поля зрения лидара. Стрелка показывает нормаль зеркала}
 	\label{fig:scheme}
 \end{figure}
 
 \subsection{Выходные данные и сравнение конфигураций}
 
-Поиск размещения возвращает лучшую найденную конфигурацию и значение заданного критерия. По попаданиям выбранного скана можно определить покрытые воксели и вычислить наблюдаемую и слепую площадь. Для оценки вклада зеркала сопоставляются сканы при одинаковых настройках лидаров и той же неподвижной геометрии. Разность покрытия учитывает открытые и потерянные участки. В серии Bistro измерялась итоговая разность площадей. Качество поиска оценивается относительно исходной компоновки и базовых алгоритмов.
+Поиск размещения возвращает лучшую найденную конфигурацию и значение заданного критерия. По попаданиям выбранного скана можно определить покрытые воксели и вычислить наблюдаемую и слепую площадь. Для оценки вклада зеркала сопоставляются сканы при одинаковых настройках лидаров и той же неподвижной геометрии. Разность покрытия учитывает открытые и потерянные участки. В серии Bistro измерялась итоговая разность площадей. Качество поиска сравнивается с исходной компоновкой и с равномерной случайной выборкой (табл.~\ref{tab:bistro-coverage}).
 
 \section{Решение}
 \label{sec:mathematical-model}
@@ -451,7 +451,7 @@ Intel Embree строит структуры ускорения и выполн�
 		\draw[arr] (score.south) -- (selection.north);
 		\draw[arr] (selection.east) -- ++(0.35cm,0) |- (trial.east);
 	\end{tikzpicture}
-	\caption{Оценка и отбор пробных конфигураций.}
+	\caption{Оценка и отбор пробных конфигураций}
 	\label{fig:pipeline}
 \end{figure}
 
@@ -567,7 +567,7 @@ Argus позволяет оценивать несколько конфигур�
 \begin{figure*}[!t]
 	\centering
 	\includegraphics[width=\linewidth]{bistro-mirror-effects.pdf}
-	\caption{Разность покрытия при совместном адаптивном поиске и без зеркала в интерьере (a) и на улице (b). Маркеры показывают медиану. Границы отрезков соответствуют минимуму и максимуму восьми парных разностей.}
+	\caption{Разность покрытия при совместном адаптивном поиске и без зеркала в интерьере (a) и на улице (b). Маркеры показывают медиану. Границы отрезков соответствуют минимуму и максимуму восьми парных разностей}
 	\label{fig:bistro-mirror-effects}
 \end{figure*}
 
@@ -578,9 +578,9 @@ Argus позволяет оценивать несколько конфигур�
 
 Медианы покрытия для каждой сцены и каждого профиля приведены в табл.~\ref{tab:bistro-coverage}. При настройке выбрали популяции из 8 участников для дифференциальной эволюции, 32 для исходного гибридного поиска и 16 для адаптивного. На этапе настройки по среднему покрытию лидировал адаптивный метод. В итоговой серии с бюджетом в 256 проверок среднее из восьми медиан составило $30{,}78$~\% у исходного гибридного поиска и $30{,}69$~\% у адаптивного. У дифференциальной эволюции этот показатель составил $29{,}59$~\%, у случайной выборки $27{,}83$~\%.
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{table}[htbp]
 	\centering
-    \captionof{table}{Покрытие исходной компоновки с зеркалом и медианы восьми запусков в Bistro, \%. ДЭ обозначает дифференциальную эволюцию, ГП и АГП обозначают исходный и адаптивный гибридный поиск, СВ обозначает случайную выборку}
+	\caption{Покрытие исходной компоновки с зеркалом и медианы восьми запусков в Bistro, \%}
 	\label{tab:bistro-coverage}
 	\footnotesize
 	\setlength{\tabcolsep}{3pt}
@@ -600,7 +600,9 @@ Argus позволяет оценивать несколько конфигур�
 		OS2-32   & $10{,}08$ & $19{,}43$ & $21{,}71$ & $21{,}47$ & $17{,}36$ \\
 		\hline
 	\end{tabular}
-\end{minipage}\par
+	\par\smallskip\raggedright
+	ДЭ обозначает дифференциальную эволюцию, ГП и АГП обозначают исходный и адаптивный гибридный поиск, СВ обозначает случайную выборку.
+\end{table}
 
 Разрыв по среднему между гибридными методами составил $0{,}09$~п.п. Лучший метод по медиане зависел от профиля и сцены (табл.~\ref{tab:bistro-coverage}). Исходный гибридный поиск лидировал с OS0-32 в обеих сценах, а адаптивный с OS1-32. Для UST-10LX наибольшую медиану в интерьере дала дифференциальная эволюция, на улице адаптивный поиск.
 
@@ -610,7 +612,7 @@ Argus позволяет оценивать несколько конфигур�
 
 \subsection{Вклад зеркала в покрытие}
 
-В исходной серии адаптивного поиска при фиксированной позе лидара наибольшая медианная прибавка от зеркала составила $0{,}86$~п.п. для OS2-32 в интерьере. При повторном моделировании этих восьми компоновок медианы вновь наблюдаемой и потерянной площади составили соответственно 5{,}54 и 1{,}46~м$^2$. У UST-10LX в интерьере медиана равнялась нулю, хотя в одном запуске зеркало добавило $4{,}83$~п.п. На улице медианная разность равнялась нулю у всех четырёх профилей (рис.~\ref{fig:bistro-mirror-effects}).
+В исходной серии адаптивного поиска при фиксированной позе лидара наибольшая медианная прибавка от зеркала получена для OS2-32 в интерьере (рис.~\ref{fig:bistro-mirror-effects}). На улице медианная разность равнялась нулю у всех четырёх профилей.
 
 Когда в той же серии позу лидара без зеркала подбирали заново, медианная разность в пользу совместного поиска лежала в диапазоне от $-0{,}88$ до $0{,}43$~п.п. В пяти из восьми сочетаний сцены и профиля медианная разность была отрицательной.
 
@@ -624,9 +626,9 @@ Argus позволяет оценивать несколько конфигур�
 
 При закреплённом лидаре медианная прибавка от подбора зеркала была положительной в 40 из 48 сочетаний сцены, профиля и метода, а в остальных восьми равнялась нулю. Результаты для OS2-32 при адаптивном поиске приведены в табл.~\ref{tab:fixed}. В сцене с перегородкой прибавка в восьми запусках составила от 2{,}80 до 3{,}46~п.п.
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{table}[htbp]
     \centering
-    \captionof{table}{Медианы вновь наблюдаемой и потерянной площади и парной разности покрытия при подборе зеркала для закреплённого OS2-32. Адаптивный гибридный поиск, восемь запусков, шаг 0{,}25~м}
+    \caption{Медианы вновь наблюдаемой и потерянной площади и парной разности покрытия при подборе зеркала для закреплённого OS2-32. Адаптивный гибридный поиск, восемь запусков, шаг 0{,}25~м}
     \label{tab:fixed}
     \footnotesize
     \setlength{\tabcolsep}{3pt}
@@ -639,9 +641,11 @@ Argus позволяет оценивать несколько конфигур�
         Два блока & 6{,}21 & 1{,}60 & 2{,}10 \\
         \hline
     \end{tabular}
-\end{minipage}\par
+    \par\smallskip\raggedright
+    Разность медиан площадей может отличаться от медианы парных разностей площадей.
+\end{table}
 
-Медианы двух площадей могут соответствовать разным запускам. Поэтому разность первых двух числовых столбцов таблицы не обязана совпадать с медианой разности площадей. В отдельной проверке при начальном состоянии генератора 200 уменьшение шага с 0{,}25 до 0{,}125~м изменило прибавку для OS2-32 с 3{,}00 до 2{,}37~п.п. в сцене с перегородкой, с 3{,}09 до 1{,}54~п.п. в сцене с полкой и с 2{,}30 до 1{,}70~п.п. в сцене с блоками. В каждом случае знак сохранился, но одного запуска недостаточно для оценки устойчивости медиан.
+При уменьшении шага сетки прибавка для закреплённого OS2-32 во всех трёх сценах с препятствиями уменьшилась и осталась положительной. Проверка охватывала одно начальное состояние генератора, поэтому по ней нельзя судить об устойчивости медиан.
 
 При совместном поиске в этих трёх сценах добавление зеркала в найденной позе лидара дало положительную медианную разность в 31 из 48 случаев, нулевую в 13 и отрицательную в четырёх. По сравнению с независимо подобранной позой лидара без зеркала соответствующие числа составили 28, 2 и 18. Возможность перемещать прибор меняет доступные участки поверхности и тем самым меняет выигрыш от отражателя.
 
@@ -669,19 +673,19 @@ Argus подбирает допустимые позы лидаров и пло�
 
     \bibitem{storn1997} Storn R., Price K. Differential Evolution: A Simple and Efficient Heuristic for Global Optimization over Continuous Spaces // \textit{Journal of Global Optimization}. --- 1997. --- Vol.~11, No.~4. --- P.~341--359. --- DOI: \nolinkurl{10.1023/A:1008202821328}.
 
-    \bibitem{epifanov} Епифанов К. А. Исследование алгоритмов замыкания цикла в лидарной одометрии // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях, 2025 : сб. статей научно-технического семинара кафедры инженерной кибернетики / под ред. А.~Р.~Ефимова. --- М. : НИТУ «МИСИС», 2025. --- Вып.~3. --- С.~57--61.
+    \bibitem{epifanov} Епифанов, К.~А. Исследование алгоритмов замыкания цикла в лидарной одометрии / К.~А.~Епифанов // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях~: сборник статей научно-технического семинара кафедры «Инженерной кибернетики», Москва, 26--27 декабря 2024 года. Выпуск~3. --- Москва: Национальный исследовательский технологический университет «МИСИС», 2025. --- С.~57--61. --- EDN~GGQJCL.
 
-    \bibitem{ermolenko} Ермоленко И. Д. Анализ эффективности методов стереозрения для восстановления 3D-облака точек по карте диспаритета // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях, 2026 : сб. статей научно-технического семинара кафедры инженерной кибернетики / под ред. А.~Р.~Ефимова. --- М. : НИТУ «МИСИС», 2026. --- Вып.~6. --- С.~34--41.
+    \bibitem{ermolenko} Ермоленко, И.~Д. Анализ эффективности методов стереозрения для восстановления 3D-облака точек по карте диспаритета / И.~Д.~Ермоленко // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях~: сборник статей научно-технического семинара кафедры «Инженерной кибернетики», Москва, 2026. Выпуск~6. --- Москва: Национальный исследовательский технологический университет «МИСИС», 2026. --- С.~34--41.
 
     \bibitem{pharr2023} Pharr M., Jakob W., Humphreys G. Physically Based Rendering: From Theory to Implementation. --- 4th ed. --- Cambridge, MA : MIT Press, 2023.
 
     \bibitem{pogacnik2022} Pogačnik L., Munih M. Towards a Multi-Perspective Time of Flight Laser Ranging Device Based on Mirrors and Prisms // \textit{Applied Sciences}. --- 2022. --- Vol.~12, No.~14. --- Article~7121. --- DOI: \nolinkurl{10.3390/app12147121}.
 
-    \bibitem{vishnevskyitmo2026} Вишневский М. Р. Сценарно-ориентированная совместная оптимизация положения {LiDAR}-сенсора и зеркального канала для максимизации информативности {3D}-сканирования // \textit{XV Конгресс молодых учёных Университета ИТМО}. --- 2026. --- Тезисы, секция «Техническое зрение». --- URL: \url{https://kmu.itmo.ru/file/download/application/69449} (дата обращения: 19.12.2026).
+    \bibitem{vishnevskyitmo2026} Вишневский М. Р. Сценарно-ориентированная совместная оптимизация положения {LiDAR}-сенсора и зеркального канала для максимизации информативности {3D}-сканирования // \textit{XV Конгресс молодых учёных Университета ИТМО}. --- 2026. --- Тезисы, секция «Техническое зрение». --- Университет ИТМО~: [сайт]. --- URL: \url{https://kmu.itmo.ru/file/download/application/69449} (дата обращения: 19.12.2026).
 
     \bibitem{harchowdhury2023} Harchowdhury A., Kleeman L., Vachhani L. High Density 3D Sensing Using a Nodding 2D {LIDAR} and Reconfigurable Mirrors // \textit{Mechatronics}. --- 2023. --- Vol.~92. --- Article~102968. --- DOI: \nolinkurl{10.1016/j.mechatronics.2023.102968}.
 
-    \bibitem{kini2020} Kini R. R. Sensor Position Optimization for Multiple {LiDARs} in Autonomous Vehicles. Master's thesis. --- Stockholm : KTH Royal Institute of Technology, 2020, No.~TRITA-EECS-EX 2020:896. --- URL: \url{https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-289597} (дата обращения: 19.12.2026).
+    \bibitem{kini2020} Kini R. R. Sensor Position Optimization for Multiple {LiDARs} in Autonomous Vehicles. Master's thesis. --- Stockholm : KTH Royal Institute of Technology, 2020, No.~TRITA-EECS-EX 2020:896. --- DiVA Portal~: [сайт]. --- URL: \url{https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-289597} (дата обращения: 19.12.2026).
 
     \bibitem{kim2020} Kim T.-H., Park T.-H. Placement Optimization of Multiple Lidar Sensors for Autonomous Vehicles // \textit{IEEE Transactions on Intelligent Transportation Systems}. --- 2020. --- Vol.~21, No.~5. --- P.~2139--2145. --- DOI: \nolinkurl{10.1109/TITS.2019.2915087}.
 
@@ -693,11 +697,11 @@ Argus подбирает допустимые позы лидаров и пло�
 
     \bibitem{winiwarter2022} Winiwarter L., Esmorís Pena A. M., Weiser H., Anders K., Martínez Sánchez J., Searle M., Höfle B. Virtual Laser Scanning with {HELIOS++}: A Novel Take on Ray Tracing-Based Simulation of Topographic Full-Waveform {3D} Laser Scanning // \textit{Remote Sensing of Environment}. --- 2022. --- Vol.~269. --- Article~112772. --- DOI: \nolinkurl{10.1016/j.rse.2021.112772}.
 
-    \bibitem{manivasagam2020} Manivasagam S., Wang S., Wong K., Zeng W., Sazanovich M., Tan S., Yang B., Ma W., Urtasun R. {LiDARsim}: Realistic {LiDAR} Simulation by Leveraging the Real World // \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}. --- 2020. --- URL: \url{https://openaccess.thecvf.com/content_CVPR_2020/papers/Manivasagam_LiDARsim_Realistic_LiDAR_Simulation_by_Leveraging_the_Real_World_CVPR_2020_paper.pdf} (дата обращения: 19.12.2026).
+    \bibitem{manivasagam2020} Manivasagam S., Wang S., Wong K., Zeng W., Sazanovich M., Tan S., Yang B., Ma W., Urtasun R. {LiDARsim}: Realistic {LiDAR} Simulation by Leveraging the Real World // \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}. --- 2020. --- CVF Open Access~: [сайт]. --- URL: \url{https://openaccess.thecvf.com/content_CVPR_2020/papers/Manivasagam_LiDARsim_Realistic_LiDAR_Simulation_by_Leveraging_the_Real_World_CVPR_2020_paper.pdf} (дата обращения: 19.12.2026).
 
-    \bibitem{embree441} Intel. {Intel Embree} 4.4.1: High Performance Ray Tracing Kernels. --- URL: \url{https://github.com/RenderKit/embree/releases/tag/v4.4.1} (дата обращения: 19.12.2026).
+    \bibitem{embree441} Intel. {Intel Embree} 4.4.1: High Performance Ray Tracing Kernels // GitHub~: [сайт]. --- URL: \url{https://github.com/RenderKit/embree/releases/tag/v4.4.1} (дата обращения: 19.12.2026).
 
-    \bibitem{argus} Argus contributors. Argus: {LiDAR} and Mirror Parameter Optimization. Репозиторий исходного кода. --- URL: \url{https://github.com/RexarX/argus} (дата обращения: 19.12.2026).
+    \bibitem{argus} Argus contributors. Argus: {LiDAR} and Mirror Parameter Optimization. Репозиторий исходного кода // GitHub~: [сайт]. --- URL: \url{https://github.com/RexarX/argus} (дата обращения: 19.12.2026).
 
     \bibitem{audet2017} Audet C., Hare W. Derivative-Free and Blackbox Optimization. --- Cham : Springer, 2017. --- DOI: \nolinkurl{10.1007/978-3-319-68913-5}.
 
@@ -709,19 +713,19 @@ Argus подбирает допустимые позы лидаров и пло�
 
     \bibitem{hansen2001} Hansen N., Ostermeier A. Completely Derandomized Self-Adaptation in Evolution Strategies // \textit{Evolutionary Computation}. --- 2001. --- Vol.~9, No.~2. --- P.~159--195. --- DOI: \nolinkurl{10.1162/106365601750190398}.
 
-    \bibitem{hansen2016} Hansen N. The {CMA} Evolution Strategy: A Tutorial. 2016. --- URL: \url{https://arxiv.org/abs/1604.00772} (дата обращения: 19.12.2026).
+    \bibitem{hansen2016} Hansen N. The {CMA} Evolution Strategy: A Tutorial // arXiv~: [сайт]. --- 2016. --- URL: \url{https://arxiv.org/abs/1604.00772} (дата обращения: 19.12.2026).
 
     \bibitem{nemhauser1978} Nemhauser G. L., Wolsey L. A., Fisher M. L. An Analysis of Approximations for Maximizing Submodular Set Functions~{I} // \textit{Mathematical Programming}. --- 1978. --- Vol.~14. --- P.~265--294. --- DOI: \nolinkurl{10.1007/BF01588971}.
 
     \bibitem{kim2023roadside} Kim T.-H., Jo G.-H., Yun H.-S., Yun K.-S., Park T.-H. Placement Method of Multiple Lidars for Roadside Infrastructure in Urban Environments // \textit{Sensors}. --- 2023. --- Vol.~23, No.~21. --- Article~8808. --- DOI: \nolinkurl{10.3390/s23218808}.
 
-    \bibitem{jiang2023roadside} Jiang W., Xiang H., Cai X., Xu R., Ma J., Li J., Lee G. H., Li S. Optimizing the Placement of Roadside {LiDARs} for Autonomous Driving // \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision}. --- 2023. --- URL: \url{https://arxiv.org/abs/2310.07247} (дата обращения: 19.12.2026).
+    \bibitem{jiang2023roadside} Jiang W., Xiang H., Cai X., Xu R., Ma J., Li J., Lee G. H., Li S. Optimizing the Placement of Roadside {LiDARs} for Autonomous Driving // \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision}. --- 2023. --- arXiv~: [сайт]. --- URL: \url{https://arxiv.org/abs/2310.07247} (дата обращения: 19.12.2026).
 
     \bibitem{he2024entropy} He Y., Cao P., Su Z., Liang H., Zhao L., Liu X. A Novel Perception Entropy Metric for Optimizing Vehicle Perception With {LiDAR} Deployment // \textit{IEEE Internet of Things Journal}. --- 2025. --- Vol.~12, No.~23. --- P.~51305--51315. --- DOI: \nolinkurl{10.1109/JIOT.2025.3612481}.
 
     \bibitem{brest2006jde} Brest J., Greiner S., Bošković B., Mernik M., Žumer V. Self-Adapting Control Parameters in Differential Evolution: A Comparative Study on Numerical Benchmark Problems // \textit{IEEE Transactions on Evolutionary Computation}. --- 2006. --- Vol.~10, No.~6. --- P.~646--657. --- DOI: \nolinkurl{10.1109/TEVC.2006.872133}.
 
-    \bibitem{python312} Python Software Foundation. {Python} 3.12 Documentation. --- URL: \url{https://docs.python.org/3.12/} (дата обращения: 19.12.2026).
+    \bibitem{python312} Python Software Foundation. {Python} 3.12 Documentation // Python Documentation~: [сайт]. --- URL: \url{https://docs.python.org/3.12/} (дата обращения: 19.12.2026).
 
     \bibitem{harris2020} Harris C. R., Millman K. J., van der Walt S. J., et al. Array Programming with {NumPy} // \textit{Nature}. --- 2020. --- Vol.~585. --- P.~357--362. --- DOI: \nolinkurl{10.1038/s41586-020-2649-2}.
 
@@ -729,46 +733,46 @@ Argus подбирает допустимые позы лидаров и пло�
 
     \bibitem{hunter2007} Hunter J. D. Matplotlib: A {2D} Graphics Environment // \textit{Computing in Science \& Engineering}. --- 2007. --- Vol.~9, No.~3. --- P.~90--95. --- DOI: \nolinkurl{10.1109/MCSE.2007.55}.
 
-    \bibitem{shapely} Shapely contributors. The {Shapely} User Manual. --- URL: \url{https://shapely.readthedocs.io/en/stable/manual.html} (дата обращения: 19.12.2026).
+    \bibitem{shapely} Shapely contributors. The {Shapely} User Manual // Read the Docs~: [сайт]. --- URL: \url{https://shapely.readthedocs.io/en/stable/manual.html} (дата обращения: 19.12.2026).
 
     \bibitem{cpp23} ISO/IEC. {ISO/IEC 14882:2024}. Programming Languages --- {C++}. 7th ed., 2024.
 
-    \bibitem{assimp} Assimp contributors. {Open Asset Import Library}. --- URL: \url{https://github.com/assimp/assimp} (дата обращения: 19.12.2026).
+    \bibitem{assimp} Assimp contributors. {Open Asset Import Library} // GitHub~: [сайт]. --- URL: \url{https://github.com/assimp/assimp} (дата обращения: 19.12.2026).
 
-    \bibitem{mimalloc} Microsoft. {mimalloc}: A Compact General Purpose Allocator. --- URL: \url{https://github.com/microsoft/mimalloc} (дата обращения: 19.12.2026).
+    \bibitem{mimalloc} Microsoft. {mimalloc}: A Compact General Purpose Allocator // GitHub~: [сайт]. --- URL: \url{https://github.com/microsoft/mimalloc} (дата обращения: 19.12.2026).
 
     \bibitem{c99} ISO/IEC. {ISO/IEC 9899:1999}. Programming Languages --- {C}. 2nd ed., 1999.
 
-    \bibitem{pybind11} pybind11 contributors. {pybind11} Documentation. --- URL: \url{https://pybind11.readthedocs.io/en/stable/} (дата обращения: 19.12.2026).
+    \bibitem{pybind11} pybind11 contributors. {pybind11} Documentation // Read the Docs~: [сайт]. --- URL: \url{https://pybind11.readthedocs.io/en/stable/} (дата обращения: 19.12.2026).
 
-    \bibitem{raylib} raylib contributors. {raylib}. --- URL: \url{https://www.raylib.com/} (дата обращения: 19.12.2026).
+    \bibitem{raylib} raylib contributors. {raylib} // raylib~: [сайт]. --- URL: \url{https://www.raylib.com/} (дата обращения: 19.12.2026).
 
-    \bibitem{imgui} Cornut O. {Dear ImGui}. --- URL: \url{https://github.com/ocornut/imgui} (дата обращения: 19.12.2026).
+    \bibitem{imgui} Cornut O. {Dear ImGui} // GitHub~: [сайт]. --- URL: \url{https://github.com/ocornut/imgui} (дата обращения: 19.12.2026).
 
-    \bibitem{rlimgui} raylib-extras. {rlImGui}: {Dear ImGui} Integration with {raylib}. --- URL: \url{https://github.com/raylib-extras/rlImGui} (дата обращения: 19.12.2026).
+    \bibitem{rlimgui} raylib-extras. {rlImGui}: {Dear ImGui} Integration with {raylib} // GitHub~: [сайт]. --- URL: \url{https://github.com/raylib-extras/rlImGui} (дата обращения: 19.12.2026).
 
-    \bibitem{implot} ImPlot contributors. {ImPlot}: Immediate Mode Plotting. --- URL: \url{https://github.com/epezent/implot} (дата обращения: 19.12.2026).
+    \bibitem{implot} ImPlot contributors. {ImPlot}: Immediate Mode Plotting // GitHub~: [сайт]. --- URL: \url{https://github.com/epezent/implot} (дата обращения: 19.12.2026).
 
-    \bibitem{imguizmo} Guillemet C. {ImGuizmo}. --- URL: \url{https://github.com/CedricGuillemet/ImGuizmo} (дата обращения: 19.12.2026).
+    \bibitem{imguizmo} Guillemet C. {ImGuizmo} // GitHub~: [сайт]. --- URL: \url{https://github.com/CedricGuillemet/ImGuizmo} (дата обращения: 19.12.2026).
 
-    \bibitem{nfd} Native File Dialog Extended contributors. Native File Dialog Extended. --- URL: \url{https://github.com/btzy/nativefiledialog-extended} (дата обращения: 19.12.2026).
+    \bibitem{nfd} Native File Dialog Extended contributors. Native File Dialog Extended // GitHub~: [сайт]. --- URL: \url{https://github.com/btzy/nativefiledialog-extended} (дата обращения: 19.12.2026).
 
-    \bibitem{khronosray} Khronos Group. {Vulkan} Documentation: {VK\_KHR\_ray\_query}. --- URL: \url{https://docs.vulkan.org/refpages/latest/refpages/source/VK_KHR_ray_query.html} (дата обращения: 19.12.2026).
+    \bibitem{khronosray} Khronos Group. {Vulkan} Documentation: {VK\_KHR\_ray\_query} // Vulkan Documentation~: [сайт]. --- URL: \url{https://docs.vulkan.org/refpages/latest/refpages/source/VK_KHR_ray_query.html} (дата обращения: 19.12.2026).
 
-    \bibitem{cmakepresets} Kitware. {CMake} 3.30 Documentation: cmake-presets(7). --- URL: \url{https://cmake.org/cmake/help/v3.30/manual/cmake-presets.7.html} (дата обращения: 19.12.2026).
+    \bibitem{cmakepresets} Kitware. {CMake} 3.30 Documentation: cmake-presets(7) // CMake Documentation~: [сайт]. --- URL: \url{https://cmake.org/cmake/help/v3.30/manual/cmake-presets.7.html} (дата обращения: 19.12.2026).
 
-    \bibitem{orcaBistro} Amazon Lumberyard. Amazon Lumberyard Bistro // \textit{NVIDIA Open Research Content Archive (ORCA)}. --- 2017. CC BY 4.0. --- URL: \url{https://developer.nvidia.com/orca/amazon-lumberyard-bistro} (дата обращения: 19.12.2026).
+    \bibitem{orcaBistro} Amazon Lumberyard. Amazon Lumberyard Bistro // NVIDIA Open Research Content Archive~: [сайт]. --- 2017. --- URL: \url{https://developer.nvidia.com/orca/amazon-lumberyard-bistro} (дата обращения: 19.12.2026).
 
-    \bibitem{hokuyoUst10lx} Hokuyo Automatic. {UST-10LX} Scanning Laser Range Finder. Specification Sheet. --- URL: \url{https://hokuyo-usa.com/application/files/6716/8451/4574/Hokuyo_-_UST-10LX_-_Spec_Sheet_-_Final.pdf} (дата обращения: 19.12.2026).
+    \bibitem{hokuyoUst10lx} Hokuyo Automatic. {UST-10LX} Scanning Laser Range Finder. Specification Sheet // Hokuyo Automatic USA~: [сайт]. --- URL: \url{https://hokuyo-usa.com/application/files/6716/8451/4574/Hokuyo_-_UST-10LX_-_Spec_Sheet_-_Final.pdf} (дата обращения: 19.12.2026).
 
-    \bibitem{ousterOs0Rev71} Ouster. {OS0 REV7.1} Datasheet. --- URL: \url{https://data.ouster.io/downloads/datasheets/datasheet-rev7p1-os0.pdf} (дата обращения: 19.12.2026).
+    \bibitem{ousterOs0Rev71} Ouster. {OS0 REV7.1} Datasheet // Ouster~: [сайт]. --- URL: \url{https://data.ouster.io/downloads/datasheets/datasheet-rev7p1-os0.pdf} (дата обращения: 19.12.2026).
 
-    \bibitem{ousterOs1Rev71} Ouster. {OS1 REV7.1} Datasheet. --- URL: \url{https://data.ouster.io/downloads/datasheets/datasheet-rev7p1-os1.pdf} (дата обращения: 19.12.2026).
+    \bibitem{ousterOs1Rev71} Ouster. {OS1 REV7.1} Datasheet // Ouster~: [сайт]. --- URL: \url{https://data.ouster.io/downloads/datasheets/datasheet-rev7p1-os1.pdf} (дата обращения: 19.12.2026).
 
-    \bibitem{ousterOs2Rev7} Ouster. {OS2 REV7} Datasheet. --- URL: \url{https://data.ouster.io/downloads/datasheets/datasheet-rev7-v2p5-os2.pdf} (дата обращения: 19.12.2026).
+    \bibitem{ousterOs2Rev7} Ouster. {OS2 REV7} Datasheet // Ouster~: [сайт]. --- URL: \url{https://data.ouster.io/downloads/datasheets/datasheet-rev7-v2p5-os2.pdf} (дата обращения: 19.12.2026).
 
-    \bibitem{revision} Argus. Версия программы для исходной серии опытов. --- URL: \url{https://github.com/RexarX/argus/commit/6e1423334ed41f3a04c06ee53b00a09834546e75} (дата обращения: 19.12.2026).
+    \bibitem{revision} Argus. Версия программы для исходной серии опытов // GitHub~: [сайт]. --- URL: \url{https://github.com/RexarX/argus/commit/6e1423334ed41f3a04c06ee53b00a09834546e75} (дата обращения: 19.12.2026).
 
-    \bibitem{archive} Архив исходного эксперимента на сценах Bistro. --- URL: \url{https://github.com/RexarX/argus/tree/8218c97795bb5c40e4220a6fdf20ce83c1002d6c/benchmarks/bistro} (дата обращения: 19.12.2026).
+    \bibitem{archive} Архив исходного эксперимента на сценах Bistro // GitHub~: [сайт]. --- URL: \url{https://github.com/RexarX/argus/tree/8218c97795bb5c40e4220a6fdf20ce83c1002d6c/benchmarks/bistro} (дата обращения: 19.12.2026).
 \end{thebibliography}
 \end{document}
